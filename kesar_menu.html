@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kesar Restaurant Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f9f9f9;
+    }
+    header {
+      background: #4b1248;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background: #6a1b9a;
+      padding: 10px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 5px 10px;
+      font-weight: bold;
+    }
+    .menu-section {
+      padding: 20px;
+    }
+    h2 {
+      border-bottom: 2px solid #6a1b9a;
+      padding-bottom: 5px;
+      margin-bottom: 20px;
+      color: #4b1248;
+      font-size: 20px;
+    }
+    .menu-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0px 3px 6px rgba(0,0,0,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .menu-item img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    .menu-item span {
+      font-weight: bold;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .menu-item button {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .menu-item button:hover {
+      background: #e68900;
+    }
+    footer {
+      background: #4b1248;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Kesar Restaurant</h1>
+  <p>Where sweetness touches the mind forever</p>
+</header>
+
+<nav>
+  <a href="#appetisers">Appetisers</a>
+  <a href="#maincourse">Main Course</a>
+</nav>
+
+<div class="menu-section" id="appetisers">
+  <h2>Appetisers</h2>
+  <div class="menu-item">
+    <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2021/04/paneer-tikka-1.jpg" alt="Paneer Tikka">
+    <span>Paneer Tikka - Rs. 350</span>
+    <button onclick="orderNow('Paneer Tikka - Rs. 350')">Order Now</button>
+  </div>
+  <div class="menu-item">
+    <img src="https://www.cookwithmanali.com/wp-content/uploads/2017/04/Veg-Spring-Roll-500x500.jpg" alt="Veg Spring Roll">
+    <span>Veg Spring Roll - Rs. 250</span>
+    <button onclick="orderNow('Veg Spring Roll - Rs. 250')">Order Now</button>
+  </div>
+</div>
+
+<div class="menu-section" id="maincourse">
+  <h2>Main Course</h2>
+  <div class="menu-item">
+    <img src="https://www.indianhealthyrecipes.com/wp-content/uploads/2022/07/butter-chicken-recipe.jpg" alt="Butter Chicken">
+    <span>Butter Chicken - Rs. 650</span>
+    <button onclick="orderNow('Butter Chicken - Rs. 650')">Order Now</button>
+  </div>
+  <div class="menu-item">
+    <img src="https://www.cookingwithsiddhi.com/wp-content/uploads/2018/03/dal-makhani.jpg" alt="Dal Makhani">
+    <span>Dal Makhani - Rs. 450</span>
+    <button onclick="orderNow('Dal Makhani - Rs. 450')">Order Now</button>
+  </div>
+</div>
+
+<footer>
+  <p>&copy; 2025 Kesar Restaurant | All Rights Reserved</p>
+</footer>
+
+<script>
+  function orderNow(item) {
+    let name = prompt("Enter your name:");
+    let table = prompt("Enter your table number:");
+    if(name && table) {
+      let message = `Hello, I would like to order:\n${item}\n\nName: ${name}\nTable No: ${table}`;
+      let url = `https://wa.me/9779808233235?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    } else {
+      alert("Please enter your name and table number.");
+    }
+  }
+</script>
+
+</body>
+</html>
